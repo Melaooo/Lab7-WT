@@ -1,5 +1,3 @@
-# OWNERS
-
 owner1 = Owner.create!(
   first_name: "Tomás",
   last_name: "Melin",
@@ -25,8 +23,6 @@ owner3 = Owner.create!(
 )
 
 
-# VETS
-
 vet1 = Vet.create!(
   first_name: "Juan",
   last_name: "López",
@@ -44,35 +40,51 @@ vet2 = Vet.create!(
 )
 
 
-# PETS
-
 pet1 = owner1.pets.create!(
   name: "Firulais",
-  species: "Dog",
+  species: "dog",
   breed: "Labrador",
   date_of_birth: Date.new(2018, 5, 20),
   weight: 30.5
 )
 
+pet1.photo.attach(
+  io: File.open(Rails.root.join("db/pets/Firulais.png")),
+  filename: "Firulais.png",
+  content_type: "image/png"
+)
+
 pet2 = owner1.pets.create!(
   name: "Michi",
-  species: "Cat",
+  species: "cat",
   breed: "Siamese",
   date_of_birth: Date.new(2020, 8, 15),
   weight: 4.2
 )
 
+pet2.photo.attach(
+  io: File.open(Rails.root.join("db/pets/Michi.png")),
+  filename: "Michi.png",
+  content_type: "image/png"
+)
+
 pet3 = owner2.pets.create!(
   name: "Bad Bunny",
-  species: "Rabbit",
+  species: "rabbit",
   breed: "Mini Lop",
   date_of_birth: Date.new(2019, 3, 10),
   weight: 2.5
 )
 
+pet3.photo.attach(
+  io: File.open(Rails.root.join("db/pets/Conejo.png")),
+  filename: "Conejo.png",
+  content_type: "image/png"
+)
+
 pet4 = owner3.pets.create!(
   name: "Rocky",
-  species: "Dog",
+  species: "dog",
   breed: "Bulldog",
   date_of_birth: Date.new(2017, 11, 5),
   weight: 25.0
@@ -80,17 +92,12 @@ pet4 = owner3.pets.create!(
 
 pet5 = owner3.pets.create!(
   name: "Luna",
-  species: "Cat",
+  species: "cat",
   breed: "Persian",
   date_of_birth: Date.new(2021, 1, 30),
   weight: 3.8
 )
 
-# APPOINTMENTS
-# Scheduled: 0
-# Completed: 1
-# Cancelled: 2
-# In_Progress: 3
 
 appt1 = Appointment.create!(
   date: Time.now + 1.day,
@@ -133,12 +140,19 @@ appt5 = Appointment.create!(
 )
 
 
-# TREATMENTS
-
 Treatment.create!(
   name: "Vaccination",
   medication: "Rabies Vaccine",
-  notes: "Pet handled well",
+  clinical_notes: <<~HTML,
+    <h3>Vaccination Summary</h3>
+    <p><strong>Patient responded well</strong> during the procedure.</p>
+
+    <ul>
+      <li>No allergic reactions observed</li>
+      <li>Normal temperature and heart rate</li>
+      <li>Owner advised to monitor for fatigue</li>
+    </ul>
+  HTML
   dosages: "2ml",
   administered_at: Time.now,
   appointment: appt2
@@ -147,7 +161,17 @@ Treatment.create!(
 Treatment.create!(
   name: "Deworming",
   medication: "Antiparasitic",
-  notes: "No issues",
+  clinical_notes: <<~HTML,
+    <h3>Deworming Treatment</h3>
+
+    <p>The pet was calm and cooperative.</p>
+
+    <ul>
+      <li><strong>Antiparasitic tablet</strong> administered successfully</li>
+      <li>No vomiting after medication</li>
+      <li>Follow-up recommended in 6 months</li>
+    </ul>
+  HTML
   dosages: "1 tablet",
   administered_at: Time.now,
   appointment: appt2
@@ -156,7 +180,17 @@ Treatment.create!(
 Treatment.create!(
   name: "Surgery follow-up",
   medication: "Painkillers",
-  notes: "Healing correctly",
+  clinical_notes: <<~HTML,
+    <h3>Post-Surgery Follow-up</h3>
+
+    <p><strong>Healing process is progressing correctly.</strong></p>
+
+    <ul>
+      <li>Incision clean and dry</li>
+      <li>No signs of infection</li>
+      <li>Continue medication for 5 more days</li>
+    </ul>
+  HTML
   dosages: "5mg daily",
   administered_at: Time.now,
   appointment: appt3
@@ -165,7 +199,17 @@ Treatment.create!(
 Treatment.create!(
   name: "Skin treatment",
   medication: "Dermatological cream",
-  notes: "Apply twice a day",
+  clinical_notes: <<~HTML,
+    <h3>Dermatology Notes</h3>
+
+    <p>Skin irritation detected on the back area.</p>
+
+    <ul>
+      <li>Apply cream twice daily</li>
+      <li>Avoid excessive scratching</li>
+      <li><strong>Improvement expected within 2 weeks</strong></li>
+    </ul>
+  HTML
   dosages: "Topical",
   administered_at: Time.now,
   appointment: appt5
@@ -174,7 +218,17 @@ Treatment.create!(
 Treatment.create!(
   name: "General check-up",
   medication: "Vitamins",
-  notes: "Routine control",
+  clinical_notes: <<~HTML,
+    <h3>Routine Check-up</h3>
+
+    <p>The pet is in <strong>good general condition</strong>.</p>
+
+    <ul>
+      <li>Healthy coat and teeth</li>
+      <li>Weight within expected range</li>
+      <li>Recommended balanced diet and exercise</li>
+    </ul>
+  HTML
   dosages: "10ml",
   administered_at: Time.now,
   appointment: appt5

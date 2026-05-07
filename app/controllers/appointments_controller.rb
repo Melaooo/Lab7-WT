@@ -6,6 +6,11 @@ class AppointmentsController < ApplicationController
   end
 
   def show
+    @appointment = Appointment.includes(:pet, :vet).find(params[:id])
+
+    @treatments = @appointment
+      .treatments
+      .with_rich_text_clinical_notes
   end
 
   def new

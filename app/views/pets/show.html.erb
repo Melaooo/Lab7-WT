@@ -7,6 +7,16 @@
     <p><strong>Weight:</strong> <%= @pet.weight %> kg</p>
     <p><strong>Owner:</strong> <%= link_to @pet.owner.first_name, owner_path(@pet.owner) %></p>
 
+    <% if @pet.photo.attached? %>
+      <%= image_tag @pet.photo,
+          width: 300,
+          class: "img-fluid rounded mb-3" %>
+    <% else %>
+      <div class="alert alert-secondary mb-3">
+        No photo available
+      </div>
+    <% end %>
+
     <h3 class="mt-4">Appointments:</h3>
     <div class="list-group">
       <% @pet.appointments.each do |app| %>

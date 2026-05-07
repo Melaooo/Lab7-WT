@@ -43,7 +43,7 @@ class TreatmentsController < ApplicationController
   end
 
   def treatment_params
-    params.require(:treatment).permit(:name, :medication, :notes, :dosages, :administered_at)
+    params.require(:treatment).permit(:name, :medication, :clinical_notes, :dosages, :administered_at)
   end
   
 end

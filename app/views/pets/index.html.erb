@@ -17,6 +17,7 @@
           <th>Weight</th>
           <th>Owner</th>
           <th class="text-center">Actions</th>
+          <th>Photo</th>
         </tr>
       </thead>
       <tbody>
@@ -41,7 +42,7 @@
             <td class="align-middle">
               <%= "#{pet.owner.first_name} #{pet.owner.last_name}" %>
             </td>
-
+  
             <td>
               <div class="d-flex gap-2 allign-items-center justify-content-center">
                 <%= link_to "View",
@@ -59,6 +60,15 @@
                     class: "btn btn-sm btn-danger",
                     form: { class: "d-inline" } %>
               </div>
+            </td>
+            <td class="align-middle">
+              <% if pet.photo.attached? %>
+                <%= image_tag pet.photo, width: 100, class: "img-thumbnail" %>
+              <% else %>
+                <div class="alert alert-secondary mb-0">
+                  No photo available
+                </div>
+              <% end %>
             </td>
           </tr>
         <% end %>
